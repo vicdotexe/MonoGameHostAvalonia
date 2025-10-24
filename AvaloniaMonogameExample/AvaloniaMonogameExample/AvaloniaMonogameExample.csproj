@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  
+  <ItemGroup>
+    <None Remove="Content\bin\DesktopGL\bmx1.xnb" />
+    <None Remove="Content\bin\DesktopGL\Pulse.xnb" />
+    <None Remove="Content\bin\DesktopGL\spokes1_0.xnb" />
+  </ItemGroup>
+
+  
+  <ItemGroup>
+    <Content Include="Content\bmx1.xnb" />
+    <Content Include="Content\Pulse.xnb" />
+    <Content Include="Content\spokes1_0.xnb" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+
+    <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Avalonia.MonoGame\Avalonia.MonoGame.csproj" />
+    <ProjectReference Include="..\..\GameImpl\GameImpl.csproj" />
+  </ItemGroup>
+</Project>

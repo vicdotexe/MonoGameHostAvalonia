@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvaloniaMonogameExample.ViewModels"
+             xmlns:monoGame="clr-namespace:Avalonia.MonoGame;assembly=Avalonia.MonoGame"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AvaloniaMonogameExample.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!--
+    This only sets the DataContext for the previewer in an IDE.
+    The actual setting of the DataContext is done in the code-behind with an overloaded constructor.
+    -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+<Grid RowDefinitions="Auto, *, *">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,16">
+        <TextBlock Text="{Binding Greeting}" />
+        <TextBlock Text="{Binding Counter, StringFormat='Clicked {0} times'}" Margin="0,20,0,0" />
+        <Button Command="{Binding IncrementCommand}" Content="Click me!" />
+    </StackPanel>
+    <monoGame:MonoGameControl x:Name="PyramidGameControl" Grid.Row="1" Margin="0,0,0,4" />
+    <monoGame:MonoGameControl x:Name="BikeGameControl" Grid.Row="2" />
+</Grid>
+
+</UserControl>

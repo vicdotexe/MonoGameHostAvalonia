@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/AvaloniaApp/">
+    <Project Path="AvaloniaMonogameExample/AvaloniaMonogameExample/AvaloniaMonogameExample.csproj" Id="3dfb617f-27ab-4418-a583-290d499a7fef" />
+  </Folder>
+  <Folder Name="/AvaloniaApp/Platforms/">
+    <Project Path="AvaloniaMonogameExample/AvaloniaMonogameExample.Android/AvaloniaMonogameExample.Android.csproj" Id="3dea8499-8be8-440a-8471-31c82ea752b8">
+      <Deploy />
+    </Project>
+    <Project Path="AvaloniaMonogameExample/AvaloniaMonogameExample.Desktop/AvaloniaMonogameExample.Desktop.csproj" Id="cd664eb1-0152-4358-896b-1cd7f6441c2e" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="NuGet.config" />
+  </Folder>
+  <Project Path="Avalonia.MonoGame/Avalonia.MonoGame.csproj" Id="36ae7911-d253-4de1-91c0-84b02bba6ad4" />
+  <Project Path="GameImpl/GameImpl.csproj" Id="72c26014-f91a-4a17-9c6d-3b39cb7e2a90" />
+  <Project Path="MonoGame.Host.Test.OpenGL/MonoGame.Host.Test.OpenGL.csproj" />
+  <Project Path="MonoGame.Host/MonoGame.Host.csproj" />
+</Solution>

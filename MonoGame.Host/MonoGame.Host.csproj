@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Default: only desktop TFMs -->
+    <TargetFrameworks>net9.0</TargetFrameworks>
+
+    <!-- Turn this on in CI or local.mobile.props to add mobile TFMs -->
+    <MobileTargetsEnabled Condition="'$(MobileTargetsEnabled)'==''">false</MobileTargetsEnabled>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MobileTargetsEnabled)' == 'true'">
+    <TargetFrameworks>$(TargetFrameworks);net8.0-android;net8.0-ios</TargetFrameworks>
+  </PropertyGroup>
+
+  <ItemGroup Label="NuGet">
+    <!-- 
+    Ensure the icon is included in the NuGet package
+    https://learn.microsoft.com/nuget/reference/msbuild-targets#packing-an-icon-image-file
+    -->
+    <None Include="NuGetIcon.png" Pack="true" PackagePath="\" />
+
+    <!-- 
+    Ensure the README is included in the NuGet package
+    https://learn.microsoft.com/nuget/reference/msbuild-targets#packagereadmefile
+    -->
+    <None Include="..\NuGetPackageReadme.md" Pack="true" PackagePath="\"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--<PackageReference Include="Microsoft.SourceLink.GitHub">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>-->
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
+    <PackageReference Include="MonoGame.Framework.DesktopGL" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0-windows'">
+    <PackageReference Include="MonoGame.Framework.WindowsDX" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0-android'">
+    <PackageReference Include="MonoGame.Framework.Android" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0-ios'">
+    <PackageReference Include="MonoGame.Framework.iOS" />
+  </ItemGroup>
+</Project>
